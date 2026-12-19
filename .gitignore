@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 _commit.bat
+
+# claude code local settings
+.claude/settings.local.json

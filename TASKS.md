@@ -1,6 +1,6 @@
 # hlasuj.sk — Task Backlog
 
-Live at [hlasuj-sk.vercel.app](https://hlasuj-sk.vercel.app). Commits via CMD: `git add . && git commit --no-verify -m "..." && git push` (Husky ESLint has pre-existing errors in subpages; `--no-verify` skips until fixed).
+Live at [hlasuj-sk.vercel.app](https://hlasuj-sk.vercel.app). Commit rules and the Husky pipeline: see [CLAUDE.md](CLAUDE.md) and [.claude/docs/dev-setup.md](.claude/docs/dev-setup.md).
 
 ---
 
@@ -15,7 +15,7 @@ Live at [hlasuj-sk.vercel.app](https://hlasuj-sk.vercel.app). Commits via CMD: `
 ### Code Quality
 
 - [ ] **Fix pre-existing ESLint errors** (issue #9) in `src/app/kontakt/page.tsx` (line ~183), `src/app/o-projekte/page.tsx` (line ~108), `src/app/ochrana-sukromia/page.tsx` (line ~161). ESLint reports unclosed `<p>` tags — likely caused by mojibake/encoding corruption from an old save. lint-staged now catches these because the files are staged. Fix: find the corrupted character and repair the JSX.
-- [ ] **Split `src/app/page.tsx`** (issue #10) — currently ~800 lines (voter UI + admin shell in one client component). Split into separate voter and admin components when it grows further.
+- [ ] **Split `src/app/page.tsx`** (issue #10) — currently ~2200 lines (voter UI + admin shell in one client component). Split into separate voter and admin components when it grows further.
 - [ ] **Paginate `GET /api/votes`** (issue #11) — no pagination currently; will be slow on large vote counts.
 - [ ] **Fix `PUT /api/polls/[id]`** (issue #12) — `options` update does full delete-and-reinsert, so option IDs change on every save. Consider upsert by position instead.
 
